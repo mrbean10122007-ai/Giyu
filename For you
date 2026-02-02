@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      overflow: hidden;
+    }.page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  margin-bottom: 30px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.buttons {
+  position: relative;
+  width: 300px;
+  height: 200px;
+}
+
+button {
+  padding: 15px 35px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: absolute;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  left: 20px;
+  bottom: 20px;
+  box-shadow: 0 10px 25px rgba(255,77,109,0.4);
+}
+
+.no {
+  background: white;
+  color: #ff4d6d;
+  right: 20px;
+  bottom: 20px;
+}
+
+.yes:hover {
+  transform: scale(1.1);
+}
+
+.love-page {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.card h1 {
+  margin-bottom: 20px;
+}
+
+.card img {
+  width: 280px;
+  border-radius: 25px;
+  margin-top: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.floating-hearts span {
+  position: absolute;
+  color: rgba(255,255,255,0.7);
+  font-size: 24px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) scale(0.8); }
+  to { transform: translateY(-10vh) scale(1.4); }
+}
+
+  </style>
+</head>
+<body>  <!-- PAGE 1 -->  <div id="page1" class="page">
+    <h1>Sanvika, will you be my Valentine? 💕</h1>
+    <div class="buttons">
+      <button class="yes" onclick="goYes()">Yes 💖</button>
+      <button id="noBtn" class="no" onmouseover="moveNo()">No 🙈</button>
+    </div>
+  </div>  <!-- PAGE 2 -->  <div id="page2" class="page love-page hidden">
+    <div class="card">
+      <h1>Aww… Love you sooo much 💞</h1>
+      <p>You just made my whole Valentine’s week magical ✨</p>
+      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=800&q=80" alt="Couple">
+    </div><div class="floating-hearts" id="hearts"></div>
+
+  </div>  <script>
+    const noBtn = document.getElementById('noBtn');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const hearts = document.getElementById('hearts');
+
+    const phrases = [
+      'Are you sure? 😭',
+      'Why not? 🥺',
+      'Pleaseeee 💔',
+      'Think again 😳',
+      'Pretty please 💕'
+    ];
+
+    function moveNo() {
+      const x = Math.random() * 200;
+      const y = Math.random() * 150;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      noBtn.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+    }
+
+    function goYes() {
+      page1.classList.add('hidden');
+      page2.classList.remove('hidden');
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 25; i++) {
+        const span = document.createElement('span');
+        span.textContent = '💖';
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.animationDuration = 4 + Math.random() * 4 + 's';
+        hearts.appendChild(span);
+      }
+    }
+  </script></body>
+</html>
